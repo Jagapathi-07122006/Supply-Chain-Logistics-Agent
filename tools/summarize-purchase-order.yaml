@@ -1,0 +1,25 @@
+name: summarize-purchase-order
+description: "Summarize purchase-order line quantities and values from supplied records."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    purchase_order_id:
+      type: "string"
+    supplier:
+      type: "string"
+    items:
+      type: "array"
+      items:
+        type: object
+        properties:
+  required:
+    - purchase_order_id
+    - supplier
+    - items
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: summarize-purchase-order.py
+  runtime: python3

@@ -1,0 +1,25 @@
+name: analyze-shipment
+description: "Analyze a shipment using supplied status and date fields."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    shipment_id:
+      type: "string"
+    status:
+      type: "string"
+    expected_delivery:
+      type: "string"
+      format: "date"
+    actual_delivery:
+      type: "string"
+      format: "date"
+  required:
+    - shipment_id
+    - status
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: analyze-shipment.py
+  runtime: python3

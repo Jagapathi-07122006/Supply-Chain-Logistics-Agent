@@ -1,0 +1,39 @@
+name: analyze-inventory
+description: "Analyze user-provided inventory records and classify stock levels."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    items:
+      type: "array"
+      items:
+        type: object
+        properties:
+          item_id:
+            type: string
+          current_stock:
+            type: number
+            minimum: 0
+          reorder_level:
+            type: number
+            minimum: 0
+          maximum_stock:
+            type: number
+            minimum: 0
+          unit_cost:
+            type: number
+            minimum: 0
+        required:
+          - item_id
+          - current_stock
+          - reorder_level
+          - maximum_stock
+          - unit_cost
+  required:
+    - items
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: analyze-inventory.py
+  runtime: python3

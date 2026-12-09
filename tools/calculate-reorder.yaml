@@ -1,0 +1,33 @@
+name: calculate-reorder
+description: "Calculate a transparent replenishment quantity from stock, demand, and lead time."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    current_stock:
+      type: "number"
+      minimum: 0
+    reorder_level:
+      type: "number"
+      minimum: 0
+    maximum_stock:
+      type: "number"
+      minimum: 0
+    average_daily_demand:
+      type: "number"
+      exclusiveMinimum: 0
+    lead_time_days:
+      type: "number"
+      minimum: 0
+  required:
+    - current_stock
+    - reorder_level
+    - maximum_stock
+    - average_daily_demand
+    - lead_time_days
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: calculate-reorder.py
+  runtime: python3

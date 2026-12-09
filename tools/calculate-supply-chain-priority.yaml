@@ -1,0 +1,29 @@
+name: calculate-supply-chain-priority
+description: "Calculate an explainable heuristic priority from supplied stock, delay, criticality, and backlog factors."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    current_stock:
+      type: "number"
+      minimum: 0
+    reorder_level:
+      type: "number"
+      minimum: 0
+    shipment_delay_days:
+      type: "number"
+      minimum: 0
+    critical_item:
+      type: "boolean"
+    backlog_units:
+      type: "number"
+      minimum: 0
+  required:
+    - current_stock
+    - reorder_level
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: calculate-supply-chain-priority.py
+  runtime: python3

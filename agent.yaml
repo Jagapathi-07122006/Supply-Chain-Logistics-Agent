@@ -1,0 +1,21 @@
+spec_version: "0.1.0"
+name: supply-chain-logistics-agent
+version: 1.0.0
+description: Deterministic agent for analyzing user-provided inventory, shipments, suppliers, purchase orders, replenishment needs, and logistics exceptions.
+license: MIT
+skills:
+  - supply-chain-analysis
+  - logistics-exception-triage
+tools:
+  - analyze-inventory
+  - analyze-shipment
+  - analyze-supplier
+  - calculate-reorder
+  - detect-logistics-exceptions
+  - summarize-purchase-order
+  - calculate-supply-chain-priority
+tags:
+  - supply-chain
+  - logistics
+  - inventory
+  - procurement

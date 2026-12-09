@@ -1,0 +1,2 @@
+from supply_chain_agent.agent import SupplyChainLogisticsAgent
+AgentCore = SupplyChainLogisticsAgent

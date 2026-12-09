@@ -1,0 +1,19 @@
+name: detect-logistics-exceptions
+description: "Detect date, status, and completeness issues in supplied shipment records."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    shipments:
+      type: "array"
+      items:
+        type: object
+        properties:
+  required:
+    - shipments
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: detect-logistics-exceptions.py
+  runtime: python3

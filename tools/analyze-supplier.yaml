@@ -1,0 +1,35 @@
+name: analyze-supplier
+description: "Calculate supplier completion, delay, and defect rates from supplied counts."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    supplier_id:
+      type: "string"
+    supplier_name:
+      type: "string"
+    orders:
+      type: "number"
+      minimum: 0
+    completed_orders:
+      type: "number"
+      minimum: 0
+    delayed_orders:
+      type: "number"
+      minimum: 0
+    defective_orders:
+      type: "number"
+      minimum: 0
+  required:
+    - supplier_id
+    - supplier_name
+    - orders
+    - completed_orders
+    - delayed_orders
+    - defective_orders
+output_schema:
+  type: object
+implementation:
+  type: script
+  path: analyze-supplier.py
+  runtime: python3
